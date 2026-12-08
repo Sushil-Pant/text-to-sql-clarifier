@@ -1,8 +1,18 @@
+import os
+
 import pandas as pd
 import streamlit as st
 
-from src.config import ConfigError
-from src.engine import ClarificationEngine, Outcome
+# Copy Streamlit Cloud secrets into environment variables before src/ is imported.
+# Locally there is no secrets file, so this is skipped and .env is used instead.
+try:
+    for key, value in st.secrets.items():
+        os.environ.setdefault(key, str(value))
+except Exception:
+    pass
+
+from src.config import ConfigError  # noqa: E402
+from src.engine import ClarificationEngine, Outcome  # noqa: E402
 
 st.set_page_config(page_title="Text-to-SQL Clarifier", layout="wide")
 st.title("Text-to-SQL with a Clarification Engine")
@@ -112,8 +122,3 @@ if st.button("Start over"):
     state.conv = None
     state.outcome = None
     st.rerun()
-
-    import os
-
-for key, value in st.secrets.items():
-    os.environ.setdefault(key, str(value))

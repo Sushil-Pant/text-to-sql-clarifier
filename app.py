@@ -35,7 +35,8 @@ def advance(conv) -> None:
         with st.spinner("Thinking..."):
             state.outcome = engine.step(conv)
     except Exception as exc:
-        state.outcome = Outcome(kind="error", message=f"{type(exc).__name__}: {exc}")
+        state.outcome = Outcome(
+            kind="error", message=f"{type(exc).__name__}: {exc}")
     state.turn += 1
 
 
@@ -66,9 +67,11 @@ if outcome and outcome.kind == "clarify":
         answers: list[str] = []
         for i, q in enumerate(outcome.questions):
             options = list(q.suggested_options) + ["Other (type my own)"]
-            choice = st.radio(q.question, options, key=f"choice_{state.turn}_{i}")
+            choice = st.radio(q.question, options,
+                              key=f"choice_{state.turn}_{i}")
             if choice.startswith("Other"):
-                answers.append(st.text_input("Your answer", key=f"other_{state.turn}_{i}"))
+                answers.append(st.text_input(
+                    "Your answer", key=f"other_{state.turn}_{i}"))
             else:
                 answers.append(choice)
 
@@ -109,3 +112,8 @@ if st.button("Start over"):
     state.conv = None
     state.outcome = None
     st.rerun()
+
+    import os
+
+for key, value in st.secrets.items():
+    os.environ.setdefault(key, str(value))

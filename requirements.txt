@@ -1,0 +1,15 @@
+# Phase 1 (database + config)
+psycopg2-binary>=2.9
+python-dotenv>=1.0
+pydantic>=2.7
+
+# Phase 2–3 (LLM layer, SQL guardrails, UI)
+google-genai>=1.0
+groq>=0.11
+openai>=1.40
+sqlglot>=25.0
+streamlit>=1.37
+rich>=13.7
+
+# Phase 4 (evaluation)
+tabulate>=0.9

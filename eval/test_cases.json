@@ -1,0 +1,115 @@
+{
+    "description": "20-case benchmark: 10 unambiguous questions with reference SQL, 10 intentionally ambiguous questions.",
+    "cases": [
+        {
+            "id": "C01",
+            "type": "clear",
+            "question": "How many customers are in the database?",
+            "reference_sql": "SELECT COUNT(*) AS customer_count FROM customers"
+        },
+        {
+            "id": "C02",
+            "type": "clear",
+            "question": "How many customers are from Nepal?",
+            "reference_sql": "SELECT COUNT(*) FROM customers WHERE country = 'NP'"
+        },
+        {
+            "id": "C03",
+            "type": "clear",
+            "question": "How many customers are inactive?",
+            "reference_sql": "SELECT COUNT(*) FROM customers WHERE is_active = FALSE"
+        },
+        {
+            "id": "C04",
+            "type": "clear",
+            "question": "How many products are in the Electronics category?",
+            "reference_sql": "SELECT COUNT(*) FROM products WHERE category = 'Electronics'"
+        },
+        {
+            "id": "C05",
+            "type": "clear",
+            "question": "What are the 5 most expensive products by list price? Show the name and list price.",
+            "reference_sql": "SELECT name, list_price FROM products ORDER BY list_price DESC LIMIT 5"
+        },
+        {
+            "id": "C06",
+            "type": "clear",
+            "question": "How many orders have the status refunded?",
+            "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'refunded'"
+        },
+        {
+            "id": "C07",
+            "type": "clear",
+            "question": "What is our total net revenue from completed orders, after discounts?",
+            "reference_sql": "SELECT SUM(net_amount) FROM orders WHERE status = 'completed'"
+        },
+        {
+            "id": "C08",
+            "type": "clear",
+            "question": "How many orders were placed on or after 2026-11-01?",
+            "reference_sql": "SELECT COUNT(*) FROM orders WHERE created_at >= '2026-11-01'"
+        },
+        {
+            "id": "C09",
+            "type": "clear",
+            "question": "How many payments have the status succeeded?",
+            "reference_sql": "SELECT COUNT(*) FROM payments WHERE status = 'succeeded'"
+        },
+        {
+            "id": "C10",
+            "type": "clear",
+            "question": "What is the average gross_amount of orders with the status shipped?",
+            "reference_sql": "SELECT AVG(gross_amount) FROM orders WHERE status = 'shipped'"
+        },
+        {
+            "id": "A01",
+            "type": "ambiguous",
+            "question": "Show me our top customers"
+        },
+        {
+            "id": "A02",
+            "type": "ambiguous",
+            "question": "What was our revenue last month?"
+        },
+        {
+            "id": "A03",
+            "type": "ambiguous",
+            "question": "Which products sell the best?"
+        },
+        {
+            "id": "A04",
+            "type": "ambiguous",
+            "question": "How much did we make last quarter?"
+        },
+        {
+            "id": "A05",
+            "type": "ambiguous",
+            "question": "What's the average order value?"
+        },
+        {
+            "id": "A06",
+            "type": "ambiguous",
+            "question": "Show me the most recent orders"
+        },
+        {
+            "id": "A07",
+            "type": "ambiguous",
+            "question": "How many orders shipped last week?"
+        },
+        {
+            "id": "A08",
+            "type": "ambiguous",
+            "question": "Who are our most active customers?"
+        },
+        {
+            "id": "A09",
+            "type": "ambiguous",
+            "question": "Total sales by country for last year"
+        },
+        {
+            "id": "A10",
+            "type": "ambiguous",
+            "question": "What's our best performing product category?"
+        }
+    ]
+}
